@@ -474,7 +474,7 @@ jobs:
           B64
           tar xzf site.tgz -C site
           ls -la site
-          sed -i 's#</body>#<script>window.addEventListener("message",function(e){var d=e.data;if(d&&typeof d.d4title==="string"){document.title=d.d4title.slice(0,150)}});</script></body>#' site/index.html
+          sed -i 's#</body>#<script>window.addEventListener("message",function(e){var d=e.data||{};if(typeof d.d4title==="string"){document.title=d.d4title.slice(0,150)}});</script></body>#' site/index.html
           grep -c d4title site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
